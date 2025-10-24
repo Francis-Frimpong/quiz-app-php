@@ -56,7 +56,19 @@ $quiz = [
 ];
 
 if(isset($_POST['submit'])){
-    // echo 'result';
+
+    foreach($quiz AS $index => $question){
+        $clickedAnswer = htmlspecialchars( $_POST["question_$index"] ?? '');
+
+        if($clickedAnswer === $question['answer']){
+            $score++;
+        }
+    }
+
+    $_SESSION['score'] = $score;
+
+    header("Location: results.php");
+    exit;
 }
 
 
@@ -78,7 +90,7 @@ if(isset($_POST['submit'])){
     <div class="quiz-container">
         <h1>General Knowledge Quiz</h1>
 
-        <form action="results.php" method="POST" class="quiz-form">
+        <form action="index.php" method="POST" class="quiz-form">
             <?php foreach($quiz as $index => $q): ?>
                 <div class="question-block">
                     <h3><?php echo ($index + 1) . ". " . htmlspecialchars($q['question']); ?></h3>

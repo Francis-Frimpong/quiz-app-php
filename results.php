@@ -1,3 +1,11 @@
+<?php 
+    session_start();
+    $session_score = $_SESSION['score'];
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +21,10 @@
     <div class="score-card">
       <h2>Your Score</h2>
       <!-- You can dynamically insert score here with PHP later -->
-      <p class="score">8 / 10</p>
+       
+          <p class="score"><?php echo htmlspecialchars($session_score)?> / 10</p>
+
+      
 
       <div class="feedback">
         <p>Great job! You’re improving fast. Keep practicing and aim for a perfect score next time!</p>
